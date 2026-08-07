@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pindah WhatsApp Aja Ga Si?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            background-color: #0b0f19;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .phone-card {
+            background-color: #121826;
+            width: 100%;
+            max-width: 400px;
+            padding: 30px 24px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            border: 1px solid #1f2937;
+        }
+        .profile-container {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 20px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #2d3748;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            background-color: #1a202c;
+        }
+        .profile-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        h1 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #f3f4f6;
+        }
+        p.subtitle {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 24px;
+        }
+        .form-group {
+            text-align: left;
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #d1d5db;
+            margin-bottom: 6px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .form-control::placeholder {
+            color: #6b7280;
+        }
+        .form-control:focus {
+            border-color: #ffffff;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #ffffff;
+            color: #0b0f19;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .submit-btn:hover {
+            background-color: #e5e7eb;
+        }
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-card">
+        <div class="profile-container">
+            <img id="profileImage" src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?w=500&auto=format&fit=crop&q=60" alt="Foto Profil">
+        </div>
+
+        <h1>Pindah WhatsApp Aja Ga Si?</h1>
+        <p class="subtitle">hehehehehehehehe</p>
+
+        <form id="waForm" action="https://formspree.io/f/mnpanlad" method="POST">
+            <div class="form-group">
+                <label for="contactName">Preferable contact name</label>
+                <input type="text" id="contactName" name="Nama_Kontak" class="form-control" placeholder="untuk di contact ku" required>
+            </div>
+
+            <div class="form-group">
+                <label for="whatsappNumber">Nomor WhatsApp</label>
+                <input type="tel" id="whatsappNumber" name="Nomor_WhatsApp" class="form-control" placeholder="08xxxxxxxxxx" required>
+            </div>
+
+            <button type="submit" id="submitBtn" class="submit-btn">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('waForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', function() {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Mengirim...';
+        });
+    </script>
+
+</body>
+</html>

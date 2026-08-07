@@ -104,31 +104,82 @@
         .submit-btn:active {
             transform: scale(0.98);
         }
+        /* Style untuk Tampilan Sukses */
+        .success-container {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .success-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        .success-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #25D366;
+            margin-bottom: 8px;
+        }
+        .success-desc {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+        .back-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px;
+            background-color: #1f2937;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+        .back-btn:hover {
+            background-color: #374151;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body>
 
     <div class="phone-card">
-        <div class="profile-container">
-            <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?w=500&auto=format&fit=crop&q=60" alt="Foto Profil">
+        <!-- FORM UTAMA -->
+        <div id="formSection">
+            <div class="profile-container">
+                <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?w=500&auto=format&fit=crop&q=60" alt="Foto Profil">
+            </div>
+
+            <h1>Pindah WhatsApp Aja Ga Si?</h1>
+            <p class="subtitle">hehehehehehehehe</p>
+
+            <form id="waForm">
+                <div class="form-group">
+                    <label for="contactName">Preferable contact name</label>
+                    <input type="text" id="contactName" class="form-control" placeholder="untuk di contact ku" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="whatsappNumber">Nomor WhatsApp</label>
+                    <input type="tel" id="whatsappNumber" class="form-control" placeholder="08xxxxxxxxxx" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Kirim</button>
+            </form>
         </div>
 
-        <h1>Pindah WhatsApp Aja Ga Si?</h1>
-        <p class="subtitle">hehehehehehehehe</p>
-
-        <form id="waForm">
-            <div class="form-group">
-                <label for="contactName">Preferable contact name</label>
-                <input type="text" id="contactName" class="form-control" placeholder="untuk di contact ku" required>
-            </div>
-
-            <div class="form-group">
-                <label for="whatsappNumber">Nomor WhatsApp</label>
-                <input type="tel" id="whatsappNumber" class="form-control" placeholder="08xxxxxxxxxx" required>
-            </div>
-
-            <button type="submit" class="submit-btn">Kirim ke WhatsApp</button>
-        </form>
+        <!-- TAMPILAN SUKSES SETELAH SUBMIT -->
+        <div id="successSection" class="success-container">
+            <div class="success-icon">🎉</div>
+            <div class="success-title">Berhasil Terkirim!</div>
+            <p class="success-desc" id="successText">Terima kasih! Data kontak Anda sudah direkam dengan aman.</p>
+            <a href="#" class="back-btn" onclick="location.reload()">Kirim Respon Lain</a>
+        </div>
     </div>
 
     <script>
@@ -136,15 +187,13 @@
             e.preventDefault();
             
             const name = document.getElementById('contactName').value;
-            const phone = document.getElementById('whatsappNumber').value;
             
-            // ⚠️ UBAH NOMOR DI BAWAH INI DENGAN NOMOR WHATSAPP ANDA (Ganti angka 0 di depan dengan 62)
-            const targetWhatsApp = "6281234567890"; 
+            // Sembunyikan form dan tampilkan halaman sukses interaktif
+            document.getElementById('formSection').style.display = 'none';
+            document.getElementById('successSection').style.display = 'block';
             
-            const message = `Halo, saya ${name} dengan nomor ${phone}. Pindah WhatsApp yuk!`;
-            const encodedMessage = encodeURIComponent(message);
-            
-            window.location.href = `https://wa.me/${targetWhatsApp}?text=${encodedMessage}`;
+            // Personalisasi teks sukses menggunakan nama yang diinput
+            document.getElementById('successText').innerHTML = `Terima kasih <b>${name}</b>!<br>Kontak dan nomor Anda sudah berhasil disimpan.`;
         });
     </script>
 

@@ -131,8 +131,8 @@
 <p class="p1"><span class="Apple-converted-space">        </span>&lt;h1&gt;Pindah WhatsApp Aja Ga Si?&lt;/h1&gt;</p>
 <p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="subtitle"&gt;hehehehehehehehe&lt;/p&gt;</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- FORM TERHUBUNG DENGAN FORMSPREE ANDA --&gt;xw</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;form action="https://formspree.io/f/mnpanlad" method="POST"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- FORM TERHUBUNG DENGAN FORMSPREE ANDA --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;form id="waForm" action="https://formspree.io/f/mnpanlad" method="POST"&gt;</p>
 <p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="form-group"&gt;</p>
 <p class="p1"><span class="Apple-converted-space">                </span>&lt;label for="contactName"&gt;Preferable contact name&lt;/label&gt;</p>
 <p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="contactName" name="Nama_Kontak" class="form-control" placeholder="untuk di contact ku" required&gt;</p>
@@ -143,9 +143,20 @@
 <p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="tel" id="whatsappNumber" name="Nomor_WhatsApp" class="form-control" placeholder="08xxxxxxxxxx" required&gt;</p>
 <p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button type="submit" class="submit-btn"&gt;Submit&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button type="submit" id="submitBtn" class="submit-btn"&gt;Submit&lt;/button&gt;</p>
 <p class="p1"><span class="Apple-converted-space">        </span>&lt;/form&gt;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// JavaScript tambahan untuk memberikan interaksi saat tombol diklik</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const form = document.getElementById('waForm');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const submitBtn = document.getElementById('submitBtn');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>form.addEventListener('submit', function() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>submitBtn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>submitBtn.textContent = 'Mengirim...';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
 <p class="p2"><br></p>
 <p class="p1">&lt;/body&gt;</p>
 <p class="p1">&lt;/html&gt;</p>

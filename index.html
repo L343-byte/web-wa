@@ -60,7 +60,7 @@
     </div>
 
     <script>
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbzf8C0Y87a00auoigREFaQeeFVuyj-Ud8deyP93n59QXWohpgJHcaCQioqf-HlJg0s/exec';
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwlwPzmdkupVPQgBRtVbQanB3GR81PX-1-smwTFEkun-L1Wmp_5nTqjiNJOS_jZ_B4/exec';
         
         document.getElementById('waForm').addEventListener('submit', async function(e) {
             e.preventDefault();
@@ -74,12 +74,14 @@
             try {
                 const response = await fetch(scriptURL, {
                     method: 'POST',
+                    redirect: 'follow',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({ name: name, phone: phone })
                 });
 
                 const result = await response.json();
-                if (!response.ok || result.status !== 'success') {
+                const isSuccess = result.status === 'success' || result.result === 'success';
+                if (!response.ok || !isSuccess) {
                     throw new Error(result.message || 'Gagal menyimpan ke Spreadsheet.');
                 }
 

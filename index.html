@@ -60,33 +60,46 @@
     </div>
 
     <script>
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbz6TvhzVHxpBin7SiAnuzYBA4bCoMJoZASTr9JSQngLlM56TK1neDEM0LZwvMMY0Us/exec';
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzf8C0Y87a00auoigREFaQeeFVuyj-Ud8deyP93n59QXWohpgJHcaCQioqf-HlJg0s/exec';
         
-        document.getElementById('waForm').addEventListener('submit', function(e) {
+        document.getElementById('waForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const btn = document.getElementById('btnSubmit');
             btn.innerText = "Mengirim...";
             btn.disabled = true;
 
-            const name = document.getElementById('contactName').value;
-            const phone = document.getElementById('whatsappNumber').value;
+            const name = document.getElementById('contactName').value.trim();
+            const phone = document.getElementById('whatsappNumber').value.trim();
             
-            fetch(scriptURL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name: name, phone: phone })
-            })
-            .then(() => {
+            try {
+                const response = await fetch(scriptURL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ name: name, phone: phone })
+                });
+
+                const result = await response.json();
+                if (!response.ok || result.status !== 'success') {
+                    throw new Error(result.message || 'Gagal menyimpan ke Spreadsheet.');
+                }
+
                 document.getElementById('formSection').style.display = 'none';
                 document.getElementById('successSection').style.display = 'block';
-                document.getElementById('successText').innerHTML = `Terima kasih <b>${name}</b>!<br>Data Anda sudah tersimpan di Spreadsheet.`;
-            })
-            .catch(error => {
-                alert('Gagal mengirim data. Silakan coba lagi.');
+
+                const successText = document.getElementById('successText');
+                successText.textContent = 'Terima kasih ';
+                const boldName = document.createElement('b');
+                boldName.textContent = name;
+                successText.appendChild(boldName);
+                successText.appendChild(document.createTextNode('!'));
+                successText.appendChild(document.createElement('br'));
+                successText.appendChild(document.createTextNode('Data Anda sudah tersimpan di Spreadsheet.'));
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Gagal mengirim data: ' + error.message);
                 btn.innerText = "Kirim";
                 btn.disabled = false;
-            });
+            }
         });
     </script>
 </body>
